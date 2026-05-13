@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>工器具检测报告</title>
-    <style>
-        /* 基础样式：适配手机，避免错乱 */
+    <title>四达检测</title>
+     <style>
         * {
             margin: 0;
             padding: 0;
@@ -15,13 +14,12 @@
         body {
             background: #ffffff;
             padding: 20px;
-            max-width: 680px; /* 限制最大宽度，手机上不挤 */
-            margin: 0 auto; /* 居中显示 */
+            max-width: 680px;
+            margin: 0 auto;
         }
-        /* 顶部"检测报告"标签：仿专业报告绿色样式 */
         .report-top-tag {
             display: inline-block;
-            background-color: #2E7D61; /* 专业检测报告常用绿色 */
+            background-color: #2E7D61;
             color: #ffffff;
             padding: 8px 18px;
             border-radius: 4px;
@@ -29,34 +27,33 @@
             font-weight: 500;
             margin-bottom: 25px;
         }
-        /* 字段行布局：两列显示，手机上自动适配 */
         .info-row {
             display: flex;
-            flex-wrap: wrap; /* 屏幕窄时自动换行 */
+            flex-wrap: wrap;
             justify-content: space-between;
-            margin-bottom: 16px; /* 每行间距，不拥挤 */
+            margin-bottom: 12px;
         }
-        /* 单个字段容器：控制宽度，一行两个 */
         .info-item {
-            width: 48%; /* 一行两个，留少量间距 */
-            font-size: 16px;
-            line-height: 1.6; /* 行高适中，易读 */
+            width: 48%;
+            font-size: 15px;
+            line-height: 1.5;
         }
-        /* 字段名称（如"条形码："）：深色，突出区分 */
         .info-label {
             color: #333333;
             font-weight: 500;
             display: inline-block;
         }
-        /* 字段值（替换内容）：浅色，和名称区分 */
+        /* ✅ 这里是你要改的关键部分：统一字体+优化换行 */
         .info-value {
             color: #555555;
-            margin-left: 5px;
-            word-break: break-all; /* 长内容自动换行，不撑破 */
+            margin-left: 2px;
+            /* 强制和前面标签一样的微软雅黑 */
+            font-family: "微软雅黑", Arial, sans-serif;
+            /* 优化换行：不拆数字/日期，只在合适的地方换行 */
+            overflow-wrap: break-word;
         }
-        /* 底部试验项目+合格标识：仿专业报告灰色条 */
         .result-section {
-            background-color: #f0f0f0; /* 浅灰色背景 */
+            background-color: #f0f0f0;
             padding: 12px 15px;
             margin-top: 30px;
             display: flex;
@@ -64,20 +61,19 @@
             flex-wrap: wrap;
         }
         .test-project {
-            flex: 1; /* 试验项目占满剩余空间 */
+            flex: 1;
             color: #333333;
-            font-size: 16px;
+            font-size: 15px;
             margin-right: 10px;
         }
-        /* 检验结论标签：绿色突出，仿专业报告 */
         .conclusion-tag {
-            background-color: #81C784; /* 合格绿色 */
+            background-color: #81C784;
             color: #ffffff;
             padding: 6px 14px;
             border-radius: 4px;
             font-weight: bold;
-            font-size: 16px;
-            white-space: nowrap; /* 不换行，保持整体 */
+            font-size: 15px;
+            white-space: nowrap;
         }
     </style>
 </head>
