@@ -3,67 +3,164 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>检测报告</title>
+    <title>工器具检测报告</title>
     <style>
-        * { margin: 0; padding: 0; font-family: "微软雅黑", sans-serif; }
-        body { padding: 20px; max-width: 600px; margin: 0 auto; background: #fff; }
-        .tag { display: inline-block; background: #2E7D61; color: #fff; padding: 6px 12px; border-radius: 4px; font-size: 14px; margin-bottom: 20px; }
-        .info-line { display: flex; margin: 12px 0; font-size: 16px; line-height: 1.6; }
-        .info-label { flex: 0 0 120px; color: #333; font-weight: 500; }
-        .info-value { flex: 1; color: #555; }
-        .result-bar { background: #f0f0f0; padding: 12px; margin-top: 30px; display: flex; align-items: center; }
-        .test-items { flex: 1; font-size: 16px; color: #333; }
-        .pass-tag { background: #81C784; color: #fff; padding: 4px 12px; border-radius: 4px; font-weight: bold; margin-left: 10px; }
+        /* 基础样式：适配手机，避免错乱 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", Arial, sans-serif;
+        }
+        body {
+            background: #ffffff;
+            padding: 20px;
+            max-width: 680px; /* 限制最大宽度，手机上不挤 */
+            margin: 0 auto; /* 居中显示 */
+        }
+        /* 顶部"检测报告"标签：仿专业报告绿色样式 */
+        .report-top-tag {
+            display: inline-block;
+            background-color: #2E7D61; /* 专业检测报告常用绿色 */
+            color: #ffffff;
+            padding: 8px 18px;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+        /* 字段行布局：两列显示，手机上自动适配 */
+        .info-row {
+            display: flex;
+            flex-wrap: wrap; /* 屏幕窄时自动换行 */
+            justify-content: space-between;
+            margin-bottom: 16px; /* 每行间距，不拥挤 */
+        }
+        /* 单个字段容器：控制宽度，一行两个 */
+        .info-item {
+            width: 48%; /* 一行两个，留少量间距 */
+            font-size: 16px;
+            line-height: 1.6; /* 行高适中，易读 */
+        }
+        /* 字段名称（如"条形码："）：深色，突出区分 */
+        .info-label {
+            color: #333333;
+            font-weight: 500;
+            display: inline-block;
+        }
+        /* 字段值（替换内容）：浅色，和名称区分 */
+        .info-value {
+            color: #555555;
+            margin-left: 5px;
+            word-break: break-all; /* 长内容自动换行，不撑破 */
+        }
+        /* 底部试验项目+合格标识：仿专业报告灰色条 */
+        .result-section {
+            background-color: #f0f0f0; /* 浅灰色背景 */
+            padding: 12px 15px;
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .test-project {
+            flex: 1; /* 试验项目占满剩余空间 */
+            color: #333333;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        /* 检验结论标签：绿色突出，仿专业报告 */
+        .conclusion-tag {
+            background-color: #81C784; /* 合格绿色 */
+            color: #ffffff;
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 16px;
+            white-space: nowrap; /* 不换行，保持整体 */
+        }
     </style>
 </head>
 <body>
-    <div class="tag">检测报告</div>
+    <!-- 顶部标签：仿专业报告样式 -->
+    <div class="report-top-tag">检测报告</div>
 
-    <div class="info-line">
-        <div class="info-label">送检单位：</div>
-        <div class="info-value">河南金信电力集团有限公司</div>
-        <div class="info-label" style="margin-left:20px;">自编号：</div>
-        <div class="info-value">02#左</div>
+    <!-- 第一行：送检单位 + 自编号 -->
+    <div class="info-row">
+        <div class="info-item">
+            <span class="info-label">送检单位：</span>
+            <span class="info-value">河南金信电力集团有限公司</span> <!-- 替换字段1 -->
+        </div>
+        <div class="info-item">
+            <span class="info-label">自编号：</span>
+            <span class="info-value">02#</span> <!-- 替换字段2 -->
+        </div>
     </div>
 
-    <div class="info-line">
-        <div class="info-label">样品名称：</div>
-        <div class="info-value">辅助型绝缘手套</div>
-        <div class="info-label" style="margin-left:20px;">生产厂家：</div>
-        <div class="info-value">/</div>
+    <!-- 第二行：样品名称 + 生产厂家 -->
+    <div class="info-row">
+        <div class="info-item">
+            <span class="info-label">样品名称：</span>
+            <span class="info-value">机动绞磨</span> <!-- 替换字段3 -->
+        </div>
+        <div class="info-item">
+            <span class="info-label">生产厂家：</span>
+            <span class="info-value">/</span> <!-- 替换字段4 -->
+        </div>
     </div>
 
-    <div class="info-line">
-        <div class="info-label">条形码：</div>
-        <div class="info-value">7950302372</div>
-        <div class="info-label" style="margin-left:20px;">生产日期：</div>
-        <div class="info-value">/</div>
+    <!-- 第三行：条形码 + 生产日期 -->
+    <div class="info-row">
+        <div class="info-item">
+            <span class="info-label">条形码：</span>
+            <span class="info-value">87372480057</span> <!-- 替换字段5 -->
+        </div>
+        <div class="info-item">
+            <span class="info-label">生产日期：</span>
+            <span class="info-value">/</span> <!-- 替换字段6 -->
+        </div>
     </div>
 
-    <div class="info-line">
-        <div class="info-label">检验标准：</div>
-        <div class="info-value">DL/T 1476-2023</div>
-        <div class="info-label" style="margin-left:20px;">规格型号：</div>
-        <div class="info-value">高压</div>
+    <!-- 第四行：检验标准 + 规格型号 -->
+    <div class="info-row">
+        <div class="info-item">
+            <span class="info-label">检验标准：</span>
+            <span class="info-value">DL/T 1741-2017</span> <!-- 替换字段7 -->
+        </div>
+        <div class="info-item">
+            <span class="info-label">规格型号：</span>
+            <span class="info-value">3T</span> <!-- 替换字段8 -->
+        </div>
     </div>
 
-    <div class="info-line">
-        <div class="info-label">检验周期：</div>
-        <div class="info-value">6月</div>
-        <div class="info-label" style="margin-left:20px;">样品状态：</div>
-        <div class="info-value">完好</div>
+    <!-- 第五行：检验周期 + 样品状态 -->
+    <div class="info-row">
+        <div class="info-item">
+            <span class="info-label">检验周期：</span>
+            <span class="info-value">12月</span> <!-- 替换字段9 -->
+        </div>
+        <div class="info-item">
+            <span class="info-label">样品状态：</span>
+            <span class="info-value">完好</span> <!-- 替换字段10 -->
+        </div>
     </div>
 
-    <div class="info-line">
-        <div class="info-label">实验日期：</div>
-        <div class="info-value">2026-01-31</div>
-        <div class="info-label" style="margin-left:20px;">有效期至：</div>
-        <div class="info-value">2026-07-30</div>
+    <!-- 第六行：实验日期 + 有效期至 -->
+    <div class="info-row">
+        <div class="info-item">
+            <span class="info-label">实验日期：</span>
+            <span class="info-value">2025-08-16</span> <!-- 替换字段11 -->
+        </div>
+        <div class="info-item">
+            <span class="info-label">有效期至：</span>
+            <span class="info-value">2026-08-15</span> <!-- 替换字段12 -->
+        </div>
     </div>
 
-    <div class="result-bar">
-        <div class="test-items">外观检查、工频耐压及泄露电流试验</div>
-        <div class="pass-tag">合格</div>
+    <!-- 底部：试验项目 + 检验结论（单独一行，突出显示） -->
+    <div class="result-section">
+        <div class="test-project">外观检查、静负荷试验、空载试验</div> <!-- 可补充试验项目，如"外观检查、工频耐压试验" -->
+        <div class="conclusion-tag">合格</div> <!-- 替换字段13：合格/不合格 -->
     </div>
 </body>
 </html>
